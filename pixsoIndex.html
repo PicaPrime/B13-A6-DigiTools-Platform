@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigiTools — Premium Digital Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-inter: 'Inter', 'Manrope', system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-white font-sans text-[#101727] antialiased">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 border-b border-[#F2F2F2] bg-white/95 backdrop-blur-md">
+    <div class="mx-auto flex h-[76px] w-full max-w-[1248px] items-center justify-between gap-6 px-6 md:h-[92px]">
+      <a href="pixsoIndex.html" aria-label="DigiTools Home" class="shrink-0">
+        <img src="./assets/svg/logo-gradient.svg" alt="DigiTools" class="h-8 w-[145px] object-contain md:h-10 md:w-[180px]" />
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden lg:block">
+        <ul class="flex items-center gap-8 text-base font-semibold text-[#101727]/90">
+          <li><a href="#products" class="transition hover:text-[#4F39F6]">Products</a></li>
+          <li><a href="#steps" class="transition hover:text-[#4F39F6]">Features</a></li>
+          <li><a href="#pricing" class="transition hover:text-[#4F39F6]">Pricing</a></li>
+          <li><a href="#cta" class="transition hover:text-[#4F39F6]">Testimonials</a></li>
+          <li><a href="#footer" class="transition hover:text-[#4F39F6]">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="hidden items-center gap-4 lg:flex">
+        <a href="pixsoCart.html" aria-label="View Cart" class="relative inline-flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-gray-100">
+          <img src="./assets/svg/shopping-cart.svg" alt="Cart" class="h-[18px] w-[18px]" />
+          <span id="nav-cart-badge" class="absolute top-0 -right-0.5 inline-flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] px-1 text-[10px] leading-none font-bold text-white">2</span>
+        </a>
+        <a href="#pricing" class="px-1 py-2 text-base font-semibold text-[#101727]/90 transition hover:text-[#4F39F6]">Login</a>
+        <a href="#products" class="font-inter inline-flex h-11 min-w-[122px] items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] px-4.5 text-base font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#4F39F6]/25">
+          Get Started
+        </a>
+      </div>
+
+      <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" class="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-[#F2F2F2] text-[#101727] lg:hidden">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden border-t border-[#F2F2F2] bg-white px-6 pt-4 pb-6 lg:hidden">
+      <ul class="mb-4 flex flex-col gap-3.5 text-base font-semibold text-[#101727]">
+        <li><a href="#products" class="block">Products</a></li>
+        <li><a href="#steps" class="block">Features</a></li>
+        <li><a href="#pricing" class="block">Pricing</a></li>
+        <li><a href="#cta" class="block">Testimonials</a></li>
+        <li><a href="#footer" class="block">FAQ</a></li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <a href="pixsoCart.html" class="inline-flex rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] p-[1.5px]">
+          <span class="inline-flex h-[41px] min-w-[108px] items-center justify-center rounded-full bg-white px-4 text-sm font-bold">
+            <span class="bg-gradient-to-r from-[#4F39F6] to-[#9514FA] bg-clip-text text-transparent">
+              Cart (<span id="mobile-cart-count">2</span>)
+            </span>
+          </span>
+        </a>
+        <a href="#products" class="inline-flex h-11 flex-1 items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] px-4 text-base font-semibold text-white">
+          Get Started
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Banner -->
+    <section class="bg-white py-10 sm:py-16 lg:pt-[72px] lg:pb-[88px]">
+      <div class="mx-auto grid w-full max-w-[1248px] grid-cols-1 items-center gap-10 px-6 lg:grid-cols-[minmax(0,1fr)_420px] xl:grid-cols-[minmax(0,1fr)_500px] xl:gap-[60px]">
+        <div>
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full bg-[#E1E7FF] px-4 py-2">
+            <span class="relative h-4 w-4 shrink-0" aria-hidden="true">
+              <span class="absolute inset-0 rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] opacity-20"></span>
+              <span class="absolute top-0.5 left-0.5 h-3 w-3 rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] opacity-40"></span>
+              <span class="absolute top-[5px] left-[5px] h-1.5 w-1.5 rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA]"></span>
+            </span>
+            <span class="bg-gradient-to-r from-[#4F39F6] to-[#9514FA] bg-clip-text text-sm font-medium text-transparent sm:text-base">
+              New: AI-Powered Tools Available
+            </span>
+          </div>
+
+          <h1 class="mb-4 text-[42px] leading-[50px] font-extrabold tracking-[-0.02em] text-[#101727]/90 sm:text-[56px] sm:leading-[66px] xl:text-[72px] xl:leading-[84px]">
+            Supercharge Your<br />Digital Workflow
+          </h1>
+
+          <p class="mb-8 max-w-[600px] text-base leading-relaxed font-normal text-[#627382] sm:text-lg sm:leading-[26px]">
+            Access premium AI tools, design assets, templates, and productivity software—all in one place. Start creating faster today.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#products" class="inline-flex h-[52px] min-w-[165px] items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] px-6 text-base font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#4F39F6]/25">
+              Explore Products
+            </a>
+            <a href="#steps" class="inline-flex rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] p-[1.5px] transition hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#4F39F6]/15">
+              <span class="inline-flex h-[49px] min-w-[157px] items-center justify-center gap-2.5 rounded-full bg-white px-5 text-base font-bold">
+                <img src="./assets/svg/play.svg" alt="" class="h-5 w-5" />
+                <span class="bg-gradient-to-r from-[#4F39F6] to-[#9514FA] bg-clip-text text-transparent">Watch Demo</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="mx-auto h-[360px] w-full max-w-[500px] overflow-hidden rounded-lg bg-gradient-to-b from-[#969696]/20 to-[#666666]/0 sm:h-[440px] lg:h-[540px] xl:h-[590px]">
+          <img src="./assets/banner.png" alt="Digital workflow interactive interface" class="h-full w-full object-cover object-top" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section aria-label="Platform Statistics" class="bg-gradient-to-r from-[#4F39F6] to-[#9514FA] py-[60px] text-white">
+      <div class="mx-auto grid w-full max-w-[1248px] grid-cols-1 items-center gap-7 px-6 sm:grid-cols-[1fr_auto_1fr_auto_1fr] sm:gap-6">
+        <div class="flex flex-col items-center gap-3 text-center">
+          <p class="text-5xl leading-none font-extrabold sm:text-[60px]">50K+</p>
+          <p class="text-xl font-medium opacity-85 sm:text-2xl">Active Users</p>
+        </div>
+        <div aria-hidden="true" class="mx-auto h-px w-20 bg-white/25 sm:h-20 sm:w-px"></div>
+        <div class="flex flex-col items-center gap-3 text-center">
+          <p class="text-5xl leading-none font-extrabold sm:text-[60px]">200+</p>
+          <p class="text-xl font-medium opacity-85 sm:text-2xl">Premium Tools</p>
+        </div>
+        <div aria-hidden="true" class="mx-auto h-px w-20 bg-white/25 sm:h-20 sm:w-px"></div>
+        <div class="flex flex-col items-center gap-3 text-center">
+          <p class="text-5xl leading-none font-extrabold sm:text-[60px]">4.9</p>
+          <p class="text-xl font-medium opacity-85 sm:text-2xl">Rating</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Premium Digital Tools Section -->
+    <section id="products" class="bg-white py-[72px] lg:py-[120px]">
+      <div class="mx-auto w-full max-w-[1248px] px-6">
+        <div class="mx-auto flex max-w-[680px] flex-col items-center gap-4 text-center">
+          <h2 class="text-[34px] leading-tight font-extrabold capitalize text-[#101727] sm:text-5xl">
+            Premium Digital Tools
+          </h2>
+          <p class="text-base leading-[22px] font-normal text-[#627382]">
+            Choose from our curated collection of premium digital products designed<br class="hidden sm:inline" />
+            to boost your productivity and creativity.
+          </p>
+
+          <div role="tablist" aria-label="Products and Cart Toggle" class="mt-2 inline-flex h-[58px] w-[248px] items-center rounded-full border border-[#F5F5F5] bg-white p-1">
+            <a href="pixsoIndex.html#products" role="tab" aria-selected="true" class="inline-flex h-[50px] flex-1 items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] text-base font-bold text-white shadow-[0_3px_8px_rgba(97,7,236,0.3)] transition">
+              Products
+            </a>
+            <a href="pixsoCart.html" role="tab" aria-selected="false" class="inline-flex h-[50px] flex-1 items-center justify-center rounded-full text-base font-medium text-[#25065D] transition hover:bg-[#F7F8FC]">
+              Cart (<span id="toggle-cart-count">2</span>)
+            </a>
+          </div>
+        </div>
+
+        <div id="products-grid" class="mt-10 grid grid-cols-1 gap-[30px] md:grid-cols-2 lg:grid-cols-3">
+          <!-- Card 1 -->
+          <article data-product-id="ai-writing-pro" class="relative flex flex-col gap-4 rounded-2xl border-2 border-[#F2F2F2] bg-white p-6 transition hover:-translate-y-0.5 hover:border-[#E4E0FF] hover:shadow-xl hover:shadow-[#101727]/5">
+            <span class="absolute top-2.5 right-2.5 inline-flex h-[31px] items-center justify-center rounded-full bg-[#FEF3C6] px-3 text-sm font-medium text-[#BB4D00]">
+              Best Seller
+            </span>
+            <div class="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full border border-[#F2F2F2] bg-white">
+              <img src="./assets/svg/product-ai-writing.svg" alt="AI Writing Pro icon" class="h-8 w-8 object-contain" />
+            </div>
+            <h3 class="text-2xl leading-snug font-bold text-[#101727]">AI Writing Pro</h3>
+            <p class="min-h-[40px] text-base leading-5 font-normal text-[#627382]">
+              Generate high-quality content, blogs, and marketing copy in seconds with advanced AI.
+            </p>
+            <p class="text-2xl leading-[33px] font-bold text-[#101727]">
+              $29<span class="text-base font-normal text-[#627382]">/mo</span>
+            </p>
+            <ul class="flex flex-1 flex-col gap-2">
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />Unlimited AI generations
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />50+ writing templates
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />Grammar checker
+              </li>
+            </ul>
+            <button type="button" data-id="ai-writing-pro" data-name="AI Writing Pro" data-price="29" data-icon="./assets/svg/product-ai-writing.svg" class="btn-buy mt-auto inline-flex h-[52px] w-full cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] text-base font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#4F39F6]/25">
+              Buy Now
+            </button>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-product-id="design-templates-pack" class="relative flex flex-col gap-4 rounded-2xl border-2 border-[#F2F2F2] bg-white p-6 transition hover:-translate-y-0.5 hover:border-[#E4E0FF] hover:shadow-xl hover:shadow-[#101727]/5">
+            <span class="absolute top-2.5 right-2.5 inline-flex h-[31px] items-center justify-center rounded-full bg-[#E1E7FF] px-3 text-sm font-medium">
+              <span class="bg-gradient-to-r from-[#4F39F6] to-[#9514FA] bg-clip-text text-transparent">Popular</span>
+            </span>
+            <div class="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full border border-[#F2F2F2] bg-white">
+              <img src="./assets/svg/product-design-templates.svg" alt="Design Templates Pack icon" class="h-8 w-8 object-contain" />
+            </div>
+            <h3 class="text-2xl leading-snug font-bold text-[#101727]">Design Templates Pack</h3>
+            <p class="min-h-[40px] text-base leading-5 font-normal text-[#627382]">
+              2000+ premium templates for social media, presentations, and marketing materials.
+            </p>
+            <p class="text-2xl leading-[33px] font-bold text-[#101727]">
+              $49<span class="text-base font-normal text-[#627382]">/one-time</span>
+            </p>
+            <ul class="flex flex-1 flex-col gap-2">
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />2000+ templates
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />Monthly updates
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />Commercial license
+              </li>
+            </ul>
+            <button type="button" data-id="design-templates-pack" data-name="Design Templates Pack" data-price="49" data-icon="./assets/svg/product-design-templates.svg" class="btn-buy mt-auto inline-flex h-[52px] w-full cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] text-base font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#4F39F6]/25">
+              Buy Now
+            </button>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-product-id="premium-stock-assets" class="relative flex flex-col gap-4 rounded-2xl border-2 border-[#F2F2F2] bg-white p-6 transition hover:-translate-y-0.5 hover:border-[#E4E0FF] hover:shadow-xl hover:shadow-[#101727]/5">
+            <span class="absolute top-2.5 right-2.5 inline-flex h-[31px] items-center justify-center rounded-full bg-[#DBFCE7] px-3 text-sm font-medium text-[#0A883E]">
+              New
+            </span>
+            <div class="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full border border-[#F2F2F2] bg-white">
+              <img src="./assets/svg/product-stock-assets.svg" alt="Premium Stock Assets icon" class="h-8 w-8 object-contain" />
+            </div>
+            <h3 class="text-2xl leading-snug font-bold text-[#101727]">Premium Stock Assets</h3>
+            <p class="min-h-[40px] text-base leading-5 font-normal text-[#627382]">
+              Access millions of royalty-free photos, videos, and graphics for your projects.
+            </p>
+            <p class="text-2xl leading-[33px] font-bold text-[#101727]">
+              $19<span class="text-base font-normal text-[#627382]">/mo</span>
+            </p>
+            <ul class="flex flex-1 flex-col gap-2">
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />10M+ assets
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />Commercial use
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />No attribution
+              </li>
+            </ul>
+            <button type="button" data-id="premium-stock-assets" data-name="Premium Stock Assets" data-price="19" data-icon="./assets/svg/product-stock-assets.svg" class="btn-buy mt-auto inline-flex h-[52px] w-full cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] text-base font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#4F39F6]/25">
+              Buy Now
+            </button>
+          </article>
+
+          <!-- Card 4 -->
+          <article data-product-id="automation-toolkit" class="relative flex flex-col gap-4 rounded-2xl border-2 border-[#F2F2F2] bg-white p-6 transition hover:-translate-y-0.5 hover:border-[#E4E0FF] hover:shadow-xl hover:shadow-[#101727]/5">
+            <span class="absolute top-2.5 right-2.5 inline-flex h-[31px] items-center justify-center rounded-full bg-[#E1E7FF] px-3 text-sm font-medium">
+              <span class="bg-gradient-to-r from-[#4F39F6] to-[#9514FA] bg-clip-text text-transparent">Popular</span>
+            </span>
+            <div class="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full border border-[#F2F2F2] bg-white">
+              <img src="./assets/svg/product-automation.svg" alt="Automation Toolkit icon" class="h-8 w-8 object-contain" />
+            </div>
+            <h3 class="text-2xl leading-snug font-bold text-[#101727]">Automation Toolkit</h3>
+            <p class="min-h-[40px] text-base leading-5 font-normal text-[#627382]">
+              Automate repetitive tasks and streamline your workflow with powerful tools.
+            </p>
+            <p class="text-2xl leading-[33px] font-bold text-[#101727]">
+              $79<span class="text-base font-normal text-[#627382]">/mo</span>
+            </p>
+            <ul class="flex flex-1 flex-col gap-2">
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />50+ automations
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />API access
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />Custom workflows
+              </li>
+            </ul>
+            <button type="button" data-id="automation-toolkit" data-name="Automation Toolkit" data-price="79" data-icon="./assets/svg/product-automation.svg" class="btn-buy mt-auto inline-flex h-[52px] w-full cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] text-base font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#4F39F6]/25">
+              Buy Now
+            </button>
+          </article>
+
+          <!-- Card 5 -->
+          <article data-product-id="resume-builder-pro" class="relative flex flex-col gap-4 rounded-2xl border-2 border-[#F2F2F2] bg-white p-6 transition hover:-translate-y-0.5 hover:border-[#E4E0FF] hover:shadow-xl hover:shadow-[#101727]/5">
+            <span class="absolute top-2.5 right-2.5 inline-flex h-[31px] items-center justify-center rounded-full bg-[#DBFCE7] px-3 text-sm font-medium text-[#0A883E]">
+              New
+            </span>
+            <div class="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full border border-[#F2F2F2] bg-white">
+              <img src="./assets/svg/product-resume-builder.svg" alt="Resume Builder Pro icon" class="h-8 w-8 object-contain" />
+            </div>
+            <h3 class="text-2xl leading-snug font-bold text-[#101727]">Resume Builder Pro</h3>
+            <p class="min-h-[40px] text-base leading-5 font-normal text-[#627382]">
+              Create professional resumes and cover letters that land interviews.
+            </p>
+            <p class="text-2xl leading-[33px] font-bold text-[#101727]">
+              $15<span class="text-base font-normal text-[#627382]">/one-time</span>
+            </p>
+            <ul class="flex flex-1 flex-col gap-2">
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />100+ templates
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />ATS optimization
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />Export to PDF
+              </li>
+            </ul>
+            <button type="button" data-id="resume-builder-pro" data-name="Resume Builder Pro" data-price="15" data-icon="./assets/svg/product-resume-builder.svg" class="btn-buy mt-auto inline-flex h-[52px] w-full cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] text-base font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#4F39F6]/25">
+              Buy Now
+            </button>
+          </article>
+
+          <!-- Card 6 -->
+          <article data-product-id="social-media-content-kit" class="relative flex flex-col gap-4 rounded-2xl border-2 border-[#F2F2F2] bg-white p-6 transition hover:-translate-y-0.5 hover:border-[#E4E0FF] hover:shadow-xl hover:shadow-[#101727]/5">
+            <span class="absolute top-2.5 right-2.5 inline-flex h-[31px] items-center justify-center rounded-full bg-[#FEF3C6] px-3 text-sm font-medium text-[#BB4D00]">
+              Best Seller
+            </span>
+            <div class="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full border border-[#F2F2F2] bg-white">
+              <img src="./assets/svg/product-social-media.svg" alt="Social Media Content Kit icon" class="h-8 w-8 object-contain" />
+            </div>
+            <h3 class="text-2xl leading-snug font-bold text-[#101727]">Social Media Content Kit</h3>
+            <p class="min-h-[40px] text-base leading-5 font-normal text-[#627382]">
+              Complete toolkit for creating engaging social media content across all platforms.
+            </p>
+            <p class="text-2xl leading-[33px] font-bold text-[#101727]">
+              $39<span class="text-base font-normal text-[#627382]">/mo</span>
+            </p>
+            <ul class="flex flex-1 flex-col gap-2">
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />5000+ assets
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />Scheduler included
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />Analytics dashboard
+              </li>
+            </ul>
+            <button type="button" data-id="social-media-content-kit" data-name="Social Media Content Kit" data-price="39" data-icon="./assets/svg/product-social-media.svg" class="btn-buy mt-auto inline-flex h-[52px] w-full cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] text-base font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#4F39F6]/25">
+              Buy Now
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steps Section -->
+    <section id="steps" class="bg-[#F9FAFC] py-[72px] lg:py-[120px]">
+      <div class="mx-auto w-full max-w-[1248px] px-6">
+        <div class="mx-auto flex max-w-[680px] flex-col items-center gap-4 text-center">
+          <h2 class="text-[34px] leading-tight font-extrabold capitalize text-[#101727] sm:text-5xl">
+            Get Started in 3 Steps
+          </h2>
+          <p class="text-base leading-[22px] font-normal text-[#627382]">
+            Start using premium digital tools in minutes, not hours.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-[30px] md:grid-cols-2 lg:grid-cols-3">
+          <article class="relative flex min-h-[380px] flex-col items-center justify-center gap-4 rounded-2xl border-2 border-[#F1F1F1] bg-white p-6 text-center">
+            <span class="absolute top-5 right-5 flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] text-sm font-bold text-white">
+              01
+            </span>
+            <div class="flex h-[100px] w-[100px] items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6]/10 to-[#9514FA]/10">
+              <img src="./assets/svg/step-user.svg" alt="Create Account icon" class="h-[60px] w-[60px]" />
+            </div>
+            <h3 class="text-2xl font-bold text-[#101727]">Create Account</h3>
+            <p class="max-w-[300px] text-base leading-5 font-normal text-[#627382]">
+              Sign up for free in seconds. No credit card required to get started.
+            </p>
+          </article>
+
+          <article class="relative flex min-h-[380px] flex-col items-center justify-center gap-4 rounded-2xl border-2 border-[#F1F1F1] bg-white p-6 text-center">
+            <span class="absolute top-5 right-5 flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] text-sm font-bold text-white">
+              02
+            </span>
+            <div class="flex h-[100px] w-[100px] items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6]/10 to-[#9514FA]/10">
+              <img src="./assets/svg/step-package.svg" alt="Choose Products icon" class="h-[60px] w-[60px]" />
+            </div>
+            <h3 class="text-2xl font-bold text-[#101727]">Choose Products</h3>
+            <p class="max-w-[300px] text-base leading-5 font-normal text-[#627382]">
+              Browse our catalog and select the tools<br />that fit your needs.
+            </p>
+          </article>
+
+          <article class="relative flex min-h-[380px] flex-col items-center justify-center gap-4 rounded-2xl border-2 border-[#F1F1F1] bg-white p-6 text-center">
+            <span class="absolute top-5 right-5 flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] text-sm font-bold text-white">
+              03
+            </span>
+            <div class="flex h-[100px] w-[100px] items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6]/10 to-[#9514FA]/10">
+              <img src="./assets/svg/step-rocket.svg" alt="Start Creating icon" class="h-[60px] w-[60px]" />
+            </div>
+            <h3 class="text-2xl font-bold text-[#101727]">Start Creating</h3>
+            <p class="max-w-[300px] text-base leading-5 font-normal text-[#627382]">
+              Download and start using your premium<br />tools immediately.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="bg-white py-[72px] lg:py-[120px]">
+      <div class="mx-auto w-full max-w-[1248px] px-6">
+        <div class="mx-auto flex max-w-[680px] flex-col items-center gap-4 text-center">
+          <h2 class="text-[34px] leading-tight font-extrabold capitalize text-[#101727] sm:text-5xl">
+            Simple, Transparent Pricing
+          </h2>
+          <p class="text-base leading-[22px] font-normal text-[#627382]">
+            Choose the plan that fits your needs. Upgrade or downgrade anytime.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 items-stretch gap-[30px] md:grid-cols-2 lg:grid-cols-3">
+          <!-- Starter -->
+          <article class="flex min-h-[448px] flex-col gap-6 rounded-2xl border-2 border-[#F2F2F2] bg-[#F9FAFC] p-6">
+            <div class="flex flex-col gap-2">
+              <h3 class="text-2xl font-bold text-[#101727]">Starter</h3>
+              <p class="text-base leading-5 font-normal text-[#627382]">Perfect for getting started</p>
+            </div>
+            <p class="text-[40px] leading-[55px] font-bold text-[#101727]">
+              $0<span class="text-xl font-normal text-[#627382]">/month</span>
+            </p>
+            <ul class="flex flex-1 flex-col gap-2">
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />Access to 10 free tools
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />Basic templates
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />Community support
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />1 project per month
+              </li>
+            </ul>
+            <a href="#products" class="mt-auto inline-flex h-[52px] w-full items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] text-base font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#4F39F6]/25">
+              Get Started Free
+            </a>
+          </article>
+
+          <!-- Pro -->
+          <article class="relative flex min-h-[448px] flex-col gap-6 rounded-2xl bg-gradient-to-r from-[#4F39F6] to-[#9514FA] p-6 text-white">
+            <span class="absolute -top-4 left-1/2 inline-flex h-[31px] -translate-x-1/2 items-center justify-center rounded-full bg-[#FEF3C6] px-3.5 text-sm font-medium whitespace-nowrap text-[#BB4D00]">
+              Most Popular
+            </span>
+            <div class="flex flex-col gap-2">
+              <h3 class="text-2xl font-bold text-white">Pro</h3>
+              <p class="text-base leading-5 font-normal text-white/85">Best for professionals</p>
+            </div>
+            <p class="text-[40px] leading-[55px] font-bold text-white">
+              $29<span class="text-xl font-normal text-white">/month</span>
+            </p>
+            <ul class="flex flex-1 flex-col gap-2">
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-white">
+                <img src="./assets/svg/check-white.svg" alt="" class="h-5 w-5 shrink-0" />Access to all premium tools
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-white">
+                <img src="./assets/svg/check-white.svg" alt="" class="h-5 w-5 shrink-0" />Unlimited templates
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-white">
+                <img src="./assets/svg/check-white.svg" alt="" class="h-5 w-5 shrink-0" />Priority support
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-white">
+                <img src="./assets/svg/check-white.svg" alt="" class="h-5 w-5 shrink-0" />Unlimited projects
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-white">
+                <img src="./assets/svg/check-white.svg" alt="" class="h-5 w-5 shrink-0" />Cloud sync
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-white">
+                <img src="./assets/svg/check-white.svg" alt="" class="h-5 w-5 shrink-0" />Advanced analytics
+              </li>
+            </ul>
+            <a href="#products" class="mt-auto inline-flex h-[52px] w-full items-center justify-center rounded-full bg-white text-base font-bold transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#101727]/20">
+              <span class="bg-gradient-to-r from-[#4F39F6] to-[#9514FA] bg-clip-text text-transparent">Start Pro Trial</span>
+            </a>
+          </article>
+
+          <!-- Enterprise -->
+          <article class="flex min-h-[448px] flex-col gap-6 rounded-2xl border-2 border-[#F2F2F2] bg-[#F9FAFC] p-6">
+            <div class="flex flex-col gap-2">
+              <h3 class="text-2xl font-bold text-[#101727]">Enterprise</h3>
+              <p class="text-base leading-5 font-normal text-[#627382]">For teams and businesses</p>
+            </div>
+            <p class="text-[40px] leading-[55px] font-bold text-[#101727]">
+              $99<span class="text-xl font-normal text-[#627382]">/month</span>
+            </p>
+            <ul class="flex flex-1 flex-col gap-2">
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />Everything in Pro
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />Team collaboration
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />Custom integrations
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />Dedicated support
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />SLA guarantee
+              </li>
+              <li class="flex items-center gap-2 text-base leading-5 font-medium text-[#627382]">
+                <img src="./assets/svg/check-green.svg" alt="" class="h-5 w-5 shrink-0" />Custom branding
+              </li>
+            </ul>
+            <a href="#footer" class="mt-auto inline-flex h-[52px] w-full items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] text-base font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#4F39F6]/25">
+              Contact Sales
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section id="cta" class="bg-gradient-to-r from-[#4F39F6] to-[#9514FA] py-[72px] text-center text-white lg:py-[120px]">
+      <div class="mx-auto flex w-full max-w-[1248px] flex-col items-center gap-10 px-6">
+        <div class="flex max-w-[720px] flex-col gap-4">
+          <h2 class="text-[32px] leading-tight font-extrabold capitalize sm:text-[40px]">
+            Ready to Transform Your Workflow?
+          </h2>
+          <p class="text-base leading-6 font-normal opacity-90">
+            Join thousands of professionals who are already using Digitools to work smarter.<br class="hidden sm:inline" />
+            Start your free trial today.
+          </p>
+        </div>
+
+        <div class="flex flex-col items-center gap-4">
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <a href="#products" class="inline-flex h-[52px] min-w-[163px] items-center justify-center rounded-full bg-white px-6 text-base font-semibold transition hover:-translate-y-0.5">
+              <span class="bg-gradient-to-r from-[#4F39F6] to-[#9514FA] bg-clip-text text-transparent">Explore Products</span>
+            </a>
+            <a href="#pricing" class="inline-flex h-[52px] min-w-[163px] items-center justify-center rounded-full border border-white px-6 text-base font-semibold text-white transition hover:bg-white/10">
+              View Pricing
+            </a>
+          </div>
+          <p class="text-base leading-5 font-normal opacity-85">
+            14-day free trial • No credit card required • Cancel anytime
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="bg-[#101727] pt-[72px] pb-[30px] text-white lg:pt-[120px]">
+    <div class="mx-auto w-full max-w-[1248px] px-6">
+      <div class="mb-12 grid grid-cols-1 justify-between gap-10 md:grid-cols-2 lg:mb-20 lg:grid-cols-[350px_repeat(3,minmax(110px,1fr))_auto]">
+        <div class="flex flex-col gap-4">
+          <img src="./assets/svg/logo-white.svg" alt="DigiTools" class="h-10 w-[180px] object-contain" />
+          <p class="text-base leading-6 opacity-80">
+            Premium digital tools for creators, professionals, and businesses. Work smarter with our suite of powerful tools.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="mb-4 text-xl leading-7 font-bold">Product</h4>
+          <ul class="flex flex-col gap-4 text-base leading-6">
+            <li><a href="#steps" class="opacity-80 transition hover:opacity-100">Features</a></li>
+            <li><a href="#pricing" class="opacity-80 transition hover:opacity-100">Pricing</a></li>
+            <li><a href="#products" class="opacity-80 transition hover:opacity-100">Templates</a></li>
+            <li><a href="#products" class="opacity-80 transition hover:opacity-100">Integrations</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="mb-4 text-xl leading-7 font-bold">Company</h4>
+          <ul class="flex flex-col gap-4 text-base leading-6">
+            <li><a href="#cta" class="opacity-80 transition hover:opacity-100">About</a></li>
+            <li><a href="#cta" class="opacity-80 transition hover:opacity-100">Blog</a></li>
+            <li><a href="#cta" class="opacity-80 transition hover:opacity-100">Careers</a></li>
+            <li><a href="#cta" class="opacity-80 transition hover:opacity-100">Press</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="mb-4 text-xl leading-7 font-bold">Resources</h4>
+          <ul class="flex flex-col gap-4 text-base leading-6">
+            <li><a href="#steps" class="opacity-80 transition hover:opacity-100">Documentation</a></li>
+            <li><a href="#steps" class="opacity-80 transition hover:opacity-100">Help Center</a></li>
+            <li><a href="#cta" class="opacity-80 transition hover:opacity-100">Community</a></li>
+            <li><a href="#footer" class="opacity-80 transition hover:opacity-100">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="mb-4 text-xl leading-7 font-bold">Social Links</h4>
+          <div class="flex items-center gap-3">
+            <a href="#footer" aria-label="Instagram" class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white transition hover:-translate-y-0.5">
+              <img src="./assets/svg/icon-instagram.svg" alt="Instagram" class="h-5 w-5" />
+            </a>
+            <a href="#footer" aria-label="Facebook" class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white transition hover:-translate-y-0.5">
+              <img src="./assets/svg/icon-facebook.svg" alt="Facebook" class="h-5 w-5" />
+            </a>
+            <a href="#footer" aria-label="X" class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white transition hover:-translate-y-0.5">
+              <img src="./assets/svg/icon-x.svg" alt="X" class="h-5 w-5" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-[30px] text-base leading-6 text-[#FAFAFA]/50">
+        <p>© 2026 Digitools. All rights reserved.</p>
+        <div class="flex flex-wrap items-center gap-8">
+          <a href="#footer" class="transition hover:text-[#FAFAFA]/85">Privacy Policy</a>
+          <a href="#footer" class="transition hover:text-[#FAFAFA]/85">Terms of Service</a>
+          <a href="#footer" class="transition hover:text-[#FAFAFA]/85">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed right-6 bottom-6 z-50 flex translate-y-3 items-center gap-2.5 rounded-xl bg-[#101727] px-5 py-3.5 text-sm font-semibold text-white opacity-0 shadow-2xl transition-all duration-200">
+    <span class="h-2 w-2 shrink-0 rounded-full bg-green-500"></span>
+    <span id="toast-message">Added to cart</span>
+  </div>
+
+  <script>
+    const CART_STORAGE_KEY = 'digitools_cart';
+    const DEFAULT_CART = [
+      {
+        id: 'ai-writing-pro',
+        name: 'AI Writing Pro',
+        price: 29,
+        icon: './assets/svg/product-ai-writing.svg'
+      },
+      {
+        id: 'design-templates-pack',
+        name: 'Design Templates Pack',
+        price: 49,
+        icon: './assets/svg/product-design-templates.svg'
+      }
+    ];
+
+    function getCart() {
+      const saved = localStorage.getItem(CART_STORAGE_KEY);
+      if (saved === null) {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(DEFAULT_CART));
+        return [...DEFAULT_CART];
+      }
+      try {
+        const parsed = JSON.parse(saved);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCart(items) {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toast-message');
+      msg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    function syncCartUI() {
+      const cart = getCart();
+      const count = cart.length;
+
+      const badge = document.getElementById('nav-cart-badge');
+      badge.textContent = count;
+      badge.classList.toggle('hidden', count === 0);
+      badge.classList.toggle('inline-flex', count > 0);
+
+      document.getElementById('toggle-cart-count').textContent = count;
+      document.getElementById('mobile-cart-count').textContent = count;
+
+      const cartIds = new Set(cart.map((item) => item.id));
+      document.querySelectorAll('.btn-buy[data-id]').forEach((btn) => {
+        const inCart = cartIds.has(btn.dataset.id);
+        btn.textContent = inCart ? 'Added to Cart' : 'Buy Now';
+        btn.classList.toggle('bg-[#101727]', inCart);
+        btn.classList.toggle('bg-gradient-to-r', !inCart);
+        btn.classList.toggle('from-[#4F39F6]', !inCart);
+        btn.classList.toggle('to-[#9514FA]', !inCart);
+      });
+    }
+
+    document.querySelectorAll('.btn-buy[data-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cart = getCart();
+        const product = {
+          id: btn.dataset.id,
+          name: btn.dataset.name,
+          price: Number(btn.dataset.price),
+          icon: btn.dataset.icon
+        };
+
+        if (cart.some((item) => item.id === product.id)) {
+          showToast(`${product.name} is already in your cart`);
+          return;
+        }
+
+        cart.push(product);
+        saveCart(cart);
+        syncCartUI();
+        showToast(`${product.name} added to cart`);
+      });
+    });
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    menuBtn.addEventListener('click', () => {
+      const isHidden = drawer.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        drawer.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    syncCartUI();
+  </script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart — DigiTools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-inter: 'Inter', 'Manrope', system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body class="flex min-h-screen flex-col bg-white font-sans text-[#101727] antialiased">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 border-b border-[#F2F2F2] bg-white/95 backdrop-blur-md">
+    <div class="mx-auto flex h-[76px] w-full max-w-[1248px] items-center justify-between gap-6 px-6 md:h-[92px]">
+      <a href="pixsoIndex.html" aria-label="DigiTools Home" class="shrink-0">
+        <img src="./assets/svg/logo-gradient.svg" alt="DigiTools" class="h-8 w-[145px] object-contain md:h-10 md:w-[180px]" />
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden lg:block">
+        <ul class="flex items-center gap-8 text-base font-semibold text-[#101727]/90">
+          <li><a href="pixsoIndex.html#products" class="transition hover:text-[#4F39F6]">Products</a></li>
+          <li><a href="pixsoIndex.html#steps" class="transition hover:text-[#4F39F6]">Features</a></li>
+          <li><a href="pixsoIndex.html#pricing" class="transition hover:text-[#4F39F6]">Pricing</a></li>
+          <li><a href="pixsoIndex.html#cta" class="transition hover:text-[#4F39F6]">Testimonials</a></li>
+          <li><a href="pixsoIndex.html#footer" class="transition hover:text-[#4F39F6]">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="hidden items-center gap-4 lg:flex">
+        <a href="pixsoCart.html" aria-label="View Cart" class="relative inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F4F2FF]">
+          <img src="./assets/svg/shopping-cart.svg" alt="Cart" class="h-[18px] w-[18px]" />
+          <span id="nav-cart-badge" class="absolute top-0 -right-0.5 inline-flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] px-1 text-[10px] leading-none font-bold text-white">2</span>
+        </a>
+        <a href="pixsoIndex.html#pricing" class="px-1 py-2 text-base font-semibold text-[#101727]/90 transition hover:text-[#4F39F6]">Login</a>
+        <a href="pixsoIndex.html#products" class="font-inter inline-flex h-11 min-w-[122px] items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] px-4.5 text-base font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#4F39F6]/25">
+          Get Started
+        </a>
+      </div>
+
+      <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" class="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-[#F2F2F2] text-[#101727] lg:hidden">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden border-t border-[#F2F2F2] bg-white px-6 pt-4 pb-6 lg:hidden">
+      <ul class="mb-4 flex flex-col gap-3.5 text-base font-semibold text-[#101727]">
+        <li><a href="pixsoIndex.html#products" class="block">Products</a></li>
+        <li><a href="pixsoIndex.html#steps" class="block">Features</a></li>
+        <li><a href="pixsoIndex.html#pricing" class="block">Pricing</a></li>
+        <li><a href="pixsoIndex.html#cta" class="block">Testimonials</a></li>
+        <li><a href="pixsoIndex.html#footer" class="block">FAQ</a></li>
+      </ul>
+      <a href="pixsoIndex.html#products" class="inline-flex h-11 w-full items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] px-4 text-base font-semibold text-white">
+        Explore Products
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="bg-white py-16 sm:py-20 lg:py-[120px]">
+      <div class="mx-auto w-full max-w-[1248px] px-6">
+        <div class="mx-auto flex max-w-[680px] flex-col items-center gap-4 text-center">
+          <h1 class="text-[34px] leading-tight font-extrabold capitalize text-[#101727] sm:text-5xl">
+            Premium Digital Tools
+          </h1>
+          <p class="text-base leading-[22px] font-normal text-[#627382]">
+            Choose from our curated collection of premium digital products designed<br class="hidden sm:inline" />
+            to boost your productivity and creativity.
+          </p>
+
+          <div role="tablist" aria-label="Products and Cart Toggle" class="mt-2 inline-flex h-[58px] w-[248px] items-center rounded-full border border-[#F5F5F5] bg-white p-1">
+            <a href="pixsoIndex.html#products" role="tab" aria-selected="false" class="inline-flex h-[50px] flex-1 items-center justify-center rounded-full text-base font-medium text-[#25065D] transition hover:bg-[#F7F8FC]">
+              Products
+            </a>
+            <a href="pixsoCart.html" role="tab" aria-selected="true" class="inline-flex h-[50px] flex-1 items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] text-base font-bold text-white shadow-[0_3px_8px_rgba(97,7,236,0.3)] transition">
+              Cart (<span id="toggle-cart-count">2</span>)
+            </a>
+          </div>
+        </div>
+
+        <div id="cart-card" class="mt-10 flex flex-col gap-6 rounded-2xl border-2 border-[#F2F2F2] bg-white p-5 sm:p-10">
+          <h2 class="text-2xl leading-snug font-bold text-[#101727]">Your Cart</h2>
+
+          <div id="cart-items" class="flex flex-col gap-4">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div id="cart-total-row" class="flex items-center justify-between gap-6 pt-1">
+            <span class="text-base font-normal text-[#627382]">Total:</span>
+            <span id="cart-total-value" class="text-2xl font-bold text-[#101727]">$78</span>
+          </div>
+
+          <button type="button" id="checkout-btn" class="inline-flex h-[52px] w-full cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] text-base font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#4F39F6]/25">
+            Proceed To Checkout
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="bg-[#101727] pt-[72px] pb-[30px] text-white lg:pt-[90px]">
+    <div class="mx-auto w-full max-w-[1248px] px-6">
+      <div class="mb-12 grid grid-cols-1 justify-between gap-10 md:grid-cols-2 lg:mb-16 lg:grid-cols-[350px_repeat(3,minmax(110px,1fr))_auto]">
+        <div class="flex flex-col gap-4">
+          <img src="./assets/svg/logo-white.svg" alt="DigiTools" class="h-10 w-[180px] object-contain" />
+          <p class="text-base leading-6 opacity-80">
+            Premium digital tools for creators, professionals, and businesses. Work smarter with our suite of powerful tools.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="mb-4 text-xl leading-7 font-bold">Product</h4>
+          <ul class="flex flex-col gap-4 text-base leading-6">
+            <li><a href="pixsoIndex.html#steps" class="opacity-80 transition hover:opacity-100">Features</a></li>
+            <li><a href="pixsoIndex.html#pricing" class="opacity-80 transition hover:opacity-100">Pricing</a></li>
+            <li><a href="pixsoIndex.html#products" class="opacity-80 transition hover:opacity-100">Templates</a></li>
+            <li><a href="pixsoIndex.html#products" class="opacity-80 transition hover:opacity-100">Integrations</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="mb-4 text-xl leading-7 font-bold">Company</h4>
+          <ul class="flex flex-col gap-4 text-base leading-6">
+            <li><a href="pixsoIndex.html#cta" class="opacity-80 transition hover:opacity-100">About</a></li>
+            <li><a href="pixsoIndex.html#cta" class="opacity-80 transition hover:opacity-100">Blog</a></li>
+            <li><a href="pixsoIndex.html#cta" class="opacity-80 transition hover:opacity-100">Careers</a></li>
+            <li><a href="pixsoIndex.html#cta" class="opacity-80 transition hover:opacity-100">Press</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="mb-4 text-xl leading-7 font-bold">Resources</h4>
+          <ul class="flex flex-col gap-4 text-base leading-6">
+            <li><a href="pixsoIndex.html#steps" class="opacity-80 transition hover:opacity-100">Documentation</a></li>
+            <li><a href="pixsoIndex.html#steps" class="opacity-80 transition hover:opacity-100">Help Center</a></li>
+            <li><a href="pixsoIndex.html#cta" class="opacity-80 transition hover:opacity-100">Community</a></li>
+            <li><a href="#footer" class="opacity-80 transition hover:opacity-100">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="mb-4 text-xl leading-7 font-bold">Social Links</h4>
+          <div class="flex items-center gap-3">
+            <a href="#footer" aria-label="Instagram" class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white transition hover:-translate-y-0.5">
+              <img src="./assets/svg/icon-instagram.svg" alt="Instagram" class="h-5 w-5" />
+            </a>
+            <a href="#footer" aria-label="Facebook" class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white transition hover:-translate-y-0.5">
+              <img src="./assets/svg/icon-facebook.svg" alt="Facebook" class="h-5 w-5" />
+            </a>
+            <a href="#footer" aria-label="X" class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white transition hover:-translate-y-0.5">
+              <img src="./assets/svg/icon-x.svg" alt="X" class="h-5 w-5" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-[30px] text-base leading-6 text-[#FAFAFA]/50">
+        <p>© 2026 Digitools. All rights reserved.</p>
+        <div class="flex flex-wrap items-center gap-8">
+          <a href="#footer" class="transition hover:text-[#FAFAFA]/85">Privacy Policy</a>
+          <a href="#footer" class="transition hover:text-[#FAFAFA]/85">Terms of Service</a>
+          <a href="#footer" class="transition hover:text-[#FAFAFA]/85">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed right-6 bottom-6 z-50 flex translate-y-3 items-center gap-2.5 rounded-xl bg-[#101727] px-5 py-3.5 text-sm font-semibold text-white opacity-0 shadow-2xl transition-all duration-200">
+    <span class="h-2 w-2 shrink-0 rounded-full bg-green-500"></span>
+    <span id="toast-message">Updated cart</span>
+  </div>
+
+  <script>
+    const CART_STORAGE_KEY = 'digitools_cart';
+    const DEFAULT_CART = [
+      {
+        id: 'ai-writing-pro',
+        name: 'AI Writing Pro',
+        price: 29,
+        icon: './assets/svg/product-ai-writing.svg'
+      },
+      {
+        id: 'design-templates-pack',
+        name: 'Design Templates Pack',
+        price: 49,
+        icon: './assets/svg/product-design-templates.svg'
+      }
+    ];
+
+    function getCart() {
+      const saved = localStorage.getItem(CART_STORAGE_KEY);
+      if (saved === null) {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(DEFAULT_CART));
+        return [...DEFAULT_CART];
+      }
+      try {
+        const parsed = JSON.parse(saved);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCart(items) {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toast-message');
+      msg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderCart() {
+      const cart = getCart();
+      const itemsEl = document.getElementById('cart-items');
+      const totalRow = document.getElementById('cart-total-row');
+      const totalValue = document.getElementById('cart-total-value');
+      const checkoutBtn = document.getElementById('checkout-btn');
+      const badge = document.getElementById('nav-cart-badge');
+
+      document.getElementById('toggle-cart-count').textContent = cart.length;
+      badge.textContent = cart.length;
+      badge.classList.toggle('hidden', cart.length === 0);
+      badge.classList.toggle('inline-flex', cart.length > 0);
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = `
+          <div class="flex flex-col items-center gap-3.5 rounded-2xl bg-[#F9FAFC] px-5 py-10 text-center">
+            <div class="flex h-14 w-14 items-center justify-center rounded-full border border-[#F2F2F2] bg-white">
+              <img src="./assets/svg/shopping-cart.svg" alt="Empty cart" class="h-6 w-6 opacity-70" />
+            </div>
+            <h3 class="text-xl font-bold text-[#101727]">Your cart is empty</h3>
+            <p class="max-w-[380px] text-[15px] text-[#627382]">
+              Explore our curated collection of digital tools and add items to your cart.
+            </p>
+            <a href="pixsoIndex.html#products" class="mt-1.5 inline-flex h-[46px] items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] px-6 text-base font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#4F39F6]/25">
+              Browse Products
+            </a>
+          </div>
+        `;
+        totalRow.classList.add('hidden');
+        totalRow.classList.remove('flex');
+        checkoutBtn.classList.add('hidden');
+        checkoutBtn.classList.remove('inline-flex');
+        return;
+      }
+
+      totalRow.classList.remove('hidden');
+      totalRow.classList.add('flex');
+      checkoutBtn.classList.remove('hidden');
+      checkoutBtn.classList.add('inline-flex');
+
+      itemsEl.innerHTML = cart
+        .map(
+          (item) => `
+          <div class="flex min-h-[100px] items-center gap-3 rounded-2xl bg-[#F9FAFC] p-4 sm:gap-4 sm:p-5" data-id="${escapeHtml(item.id)}">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#F2F2F2] bg-white sm:h-[60px] sm:w-[60px]">
+              <img src="${escapeHtml(item.icon)}" alt="${escapeHtml(item.name)} icon" class="h-[26px] w-[26px] object-contain sm:h-8 sm:w-8" />
+            </div>
+            <div class="flex min-w-0 flex-1 flex-col gap-1.5">
+              <h3 class="text-[17px] leading-snug font-semibold text-[#101727] sm:text-xl">${escapeHtml(item.name)}</h3>
+              <p class="text-base leading-5 font-medium text-[#627382]">$${Number(item.price)}</p>
+            </div>
+            <button type="button" data-remove-id="${escapeHtml(item.id)}" class="cursor-pointer rounded-lg px-3 py-2 text-base font-bold text-[#FF3980] transition hover:bg-[#FF3980]/10">
+              Remove
+            </button>
+          </div>
+        `
+        )
+        .join('');
+
+      const total = cart.reduce((sum, item) => sum + Number(item.price || 0), 0);
+      totalValue.textContent = `$${total}`;
+
+      itemsEl.querySelectorAll('[data-remove-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.removeId;
+          const current = getCart();
+          const removed = current.find((item) => item.id === id);
+          const next = current.filter((item) => item.id !== id);
+          saveCart(next);
+          renderCart();
+          if (removed) {
+            showToast(`${removed.name} removed from cart`);
+          }
+        });
+      });
+    }
+
+    document.getElementById('checkout-btn').addEventListener('click', () => {
+      saveCart([]);
+      renderCart();
+      showToast('Checkout complete! Your cart has been cleared.');
+    });
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    menuBtn.addEventListener('click', () => {
+      const isHidden = drawer.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    renderCart();
+  </script>
+</body>
+</html>
