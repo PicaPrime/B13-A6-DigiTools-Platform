@@ -1,8 +1,12 @@
-import { CgShoppingCart } from 'react-icons/cg';
-import logoGradient from '../../assets/svg/logo-gradient.svg';
+
+import logoGradient from '../assets/svg/logo-gradient.svg';
 import { GiHamburgerMenu } from 'react-icons/gi';
+import { useState } from 'react';
+import { CgShoppingCart } from 'react-icons/cg';
 
 const Navbar = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
     <header className="sticky top-0 z-50 border-b border-[#F2F2F2] bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex h-[76px] w-full max-w-[1248px] items-center justify-between gap-6 px-6 md:h-[92px]">
@@ -48,9 +52,10 @@ const Navbar = () => {
           <a
             href="pixsoCart.html"
             aria-label="View Cart"
-            className="relative inline-flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-gray-100"
+            className="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-[#101727] transition hover:bg-gray-100"
           >
-            <CgShoppingCart />
+            <CgShoppingCart size={22}/>
+            {/* <CgShoppingBag /> */}
             <span
               id="nav-cart-badge"
               className="absolute top-0 -right-0.5 inline-flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] px-1 text-[10px] leading-none font-bold text-white"
@@ -76,7 +81,8 @@ const Navbar = () => {
           type="button"
           id="mobile-menu-btn"
           aria-label="Toggle Menu"
-          aria-expanded="false"
+          aria-expanded={isOpen}
+          onClick={() => setIsOpen(!isOpen)}
           className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-[#F2F2F2] text-[#101727] lg:hidden"
         >
           
@@ -86,7 +92,8 @@ const Navbar = () => {
 
       <div
         id="mobile-drawer"
-        className="hidden border-t border-[#F2F2F2] bg-white px-6 pt-4 pb-6 lg:hidden"
+        className={`${isOpen ? 'block' : 'hidden' } border-t border-[#F2F2F2] bg-white px-6 pt-4 pb-6 lg:hidden`}
+        onClick={(e) => e.target.closest('a') && setIsOpen(false)}
       >
         <ul className="mb-4 flex flex-col gap-3.5 text-base font-semibold text-[#101727]">
           <li>
