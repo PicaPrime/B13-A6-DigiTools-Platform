@@ -1,23 +1,25 @@
-import { useEffect, useState } from 'react';
+import { use, useState } from 'react';
+import Cart from './Cart';
 import ProductCard from './ProductCard';
 
-const Products = ({ cartCount = 0, onBuy }) => {
-  const [products, setProducts] = useState([]);
-  const [status, setStatus] = useState('loading'); // 'loading' | 'ready' | 'error'
+const TAB_BASE =
+  'inline-flex h-[50px] flex-1 cursor-pointer items-center justify-center rounded-full text-base transition';
+const TAB_ACTIVE =
+  'bg-gradient-to-r from-[#4F39F6] to-[#9514FA] font-bold text-white shadow-[0_3px_8px_rgba(97,7,236,0.3)]';
+const TAB_INACTIVE = 'font-medium text-[#25065D] hover:bg-[#F7F8FC]';
 
-  // Runs once, after the first render: loads the JSON from the public folder.
-  useEffect(() => {
-    fetch('/products.json')
-      .then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.json();
-      })
-      .then((data) => {
-        setProducts(data);
-        setStatus('ready');
-      })
-      .catch(() => setStatus('error'));
-  }, []);
+// The promise must live OUTSIDE the component. If it were created inside, every
+// render would start a new fetch, and `use` would suspend forever.
+const productsPromise = fetch('/products.json').then((response) => {
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json();
+});
+
+// `use(promise)` pauses this component until the promise resolves.
+// While it waits, the nearest <Suspense> above it (in App.jsx) shows its fallback.
+const Products = ({ cart, onBuy, onRemove, onCheckout }) => {
+  const products = use(productsPromise);
+  const [activeTab, setActiveTab] = useState('products');
 
   return (
     <section id="products" className="bg-white py-[72px] lg:py-[120px]">
@@ -40,34 +42,37 @@ const Products = ({ cartCount = 0, onBuy }) => {
             <button
               type="button"
               role="tab"
-              aria-selected="true"
-              className="inline-flex h-[50px] flex-1 items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] text-base font-bold text-white shadow-[0_3px_8px_rgba(97,7,236,0.3)] transition"
+              aria-selected={activeTab === 'products'}
+              onClick={() => setActiveTab('products')}
+              className={`${TAB_BASE} ${activeTab === 'products' ? TAB_ACTIVE : TAB_INACTIVE}`}
             >
               Products
             </button>
             <button
               type="button"
               role="tab"
-              aria-selected="false"
-              className="inline-flex h-[50px] flex-1 items-center justify-center rounded-full text-base font-medium text-[#25065D] transition hover:bg-[#F7F8FC]"
+              aria-selected={activeTab === 'cart'}
+              onClick={() => setActiveTab('cart')}
+              className={`${TAB_BASE} ${activeTab === 'cart' ? TAB_ACTIVE : TAB_INACTIVE}`}
             >
-              Cart ({cartCount})
+              Cart ({cart.length})
             </button>
           </div>
         </div>
 
-        {status === 'loading' && (
-          <p className="mt-10 text-center text-[#627382]">Loading products…</p>
-        )}
-        {status === 'error' && (
-          <p className="mt-10 text-center text-red-600">Could not load products. Please try again.</p>
-        )}
-        {status === 'ready' && (
+        {activeTab === 'products' ? (
           <div className="mt-10 grid grid-cols-1 gap-[30px] md:grid-cols-2 lg:grid-cols-3">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} onBuy={onBuy} />
             ))}
           </div>
+        ) : (
+          <Cart
+            items={cart}
+            onRemove={onRemove}
+            onCheckout={onCheckout}
+            onBrowse={() => setActiveTab('products')}
+          />
         )}
       </div>
     </section>

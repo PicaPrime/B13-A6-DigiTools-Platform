@@ -1,13 +1,6 @@
+import getIcon from '../utils/getIcon';
 import Button from './Button';
-
-// Vite turns every SVG in this folder into a URL we can look up by file name.
-// (The JSON only stores the file name, e.g. "product-ai-writing.svg".)
-const icons = import.meta.glob('../assets/svg/*.svg', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-});
-const getIcon = (fileName) => icons[`../assets/svg/${fileName}`];
+import { useState } from 'react';
 
 const TAG_STYLES = {
   'best-seller': 'bg-[#FEF3C6] text-[#BB4D00]',
@@ -22,6 +15,9 @@ const PERIOD_LABELS = {
 };
 
 const ProductCard = ({ product, onBuy }) => {
+
+  const [buyNowClicked, setBuyNowClicked] = useState(false);
+
   const { name, description, price, period, tag, tagType, features, icon } = product;
 
   return (
@@ -52,8 +48,11 @@ const ProductCard = ({ product, onBuy }) => {
         ))}
       </ul>
 
-      <Button className="mt-auto w-full cursor-pointer" onClick={() => onBuy?.(product)}>
-        Buy Now
+      <Button className={`t-auto w-full cursor-pointer}`} backgroundColor={buyNowClicked ? 'bg-black' : ''} onClick={() => {
+        onBuy?.(product)
+        setBuyNowClicked(true);
+        }}>
+        {buyNowClicked ? 'Added to Cart' : 'Buy Now'}
       </Button>
     </article>
   );

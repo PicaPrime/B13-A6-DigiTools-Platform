@@ -12,6 +12,7 @@ const Button = ({
   width,
   icon,
   className = '',
+  backgroundColor,
   ...rest
 }) => {
   const Tag = href ? 'a' : 'button';
@@ -40,7 +41,7 @@ const Button = ({
       {...tagProps}
       {...rest}
       style={{ minWidth: width }}
-      className={`inline-flex h-[52px] items-center justify-center gap-2.5 rounded-full ${GRADIENT} px-6 text-base font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#4F39F6]/25 ${className}`}
+      className={`inline-flex h-[52px] items-center justify-center gap-2.5 rounded-full ${backgroundColor ? backgroundColor : GRADIENT} px-6 text-base font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#4F39F6]/25 ${className}`}
     >
       {icon}
       {children}

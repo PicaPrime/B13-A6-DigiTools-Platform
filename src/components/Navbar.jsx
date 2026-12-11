@@ -4,7 +4,7 @@ import { GiHamburgerMenu } from 'react-icons/gi';
 import { useState } from 'react';
 import { CgShoppingCart } from 'react-icons/cg';
 
-const Navbar = () => {
+const Navbar = ({ cartCount = 0 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -60,7 +60,7 @@ const Navbar = () => {
               id="nav-cart-badge"
               className="absolute top-0 -right-0.5 inline-flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] px-1 text-[10px] leading-none font-bold text-white"
             >
-              2
+              {cartCount}
             </span>
           </a>
           <a
@@ -129,7 +129,7 @@ const Navbar = () => {
           >
             <span className="inline-flex h-[41px] min-w-[108px] items-center justify-center rounded-full bg-white px-4 text-sm font-bold">
               <span className="bg-gradient-to-r from-[#4F39F6] to-[#9514FA] bg-clip-text text-transparent">
-                Cart (<span id="mobile-cart-count">2</span>)
+                Cart (<span id="mobile-cart-count">{cartCount}</span>)
               </span>
             </span>
           </a>
