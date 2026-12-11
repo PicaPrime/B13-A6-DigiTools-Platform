@@ -15,6 +15,8 @@ import ErrorBoundary from './components/ErrorBoundary';
 const App = () => {
   // The cart lives here because both the Navbar and the Products section need it.
   const [cart, setCart] = useState([]);
+  // Which tab is open. It lives here so the Navbar's cart icon can switch it too.
+  const [activeTab, setActiveTab] = useState('products');
 
   const addToCart = (product) => {
     if (cart.some((item) => item.id === product.id)) {
@@ -38,7 +40,7 @@ const App = () => {
 
   return (
     <div className="bg-white text-[#101727]">
-      <Navbar cartCount={cart.length} />
+      <Navbar cartCount={cart.length} onCartClick={() => setActiveTab('cart')} />
       <main>
         <Hero />
         <Stats />
@@ -58,6 +60,8 @@ const App = () => {
           >
             <Products
               cart={cart}
+              activeTab={activeTab}
+              onTabChange={setActiveTab}
               onBuy={addToCart}
               onRemove={removeFromCart}
               onCheckout={checkout}

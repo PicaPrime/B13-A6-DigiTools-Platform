@@ -1,4 +1,4 @@
-import { use, useState } from 'react';
+import { use } from 'react';
 import Cart from './Cart';
 import ProductCard from './ProductCard';
 
@@ -17,9 +17,8 @@ const productsPromise = fetch('/products.json').then((response) => {
 
 // `use(promise)` pauses this component until the promise resolves.
 // While it waits, the nearest <Suspense> above it (in App.jsx) shows its fallback.
-const Products = ({ cart, onBuy, onRemove, onCheckout }) => {
+const Products = ({ cart, activeTab, onTabChange, onBuy, onRemove, onCheckout }) => {
   const products = use(productsPromise);
-  const [activeTab, setActiveTab] = useState('products');
 
   return (
     <section id="products" className="bg-white py-[72px] lg:py-[120px]">
@@ -43,7 +42,7 @@ const Products = ({ cart, onBuy, onRemove, onCheckout }) => {
               type="button"
               role="tab"
               aria-selected={activeTab === 'products'}
-              onClick={() => setActiveTab('products')}
+              onClick={() => onTabChange('products')}
               className={`${TAB_BASE} ${activeTab === 'products' ? TAB_ACTIVE : TAB_INACTIVE}`}
             >
               Products
@@ -52,7 +51,7 @@ const Products = ({ cart, onBuy, onRemove, onCheckout }) => {
               type="button"
               role="tab"
               aria-selected={activeTab === 'cart'}
-              onClick={() => setActiveTab('cart')}
+              onClick={() => onTabChange('cart')}
               className={`${TAB_BASE} ${activeTab === 'cart' ? TAB_ACTIVE : TAB_INACTIVE}`}
             >
               Cart ({cart.length})
@@ -71,7 +70,7 @@ const Products = ({ cart, onBuy, onRemove, onCheckout }) => {
             items={cart}
             onRemove={onRemove}
             onCheckout={onCheckout}
-            onBrowse={() => setActiveTab('products')}
+            onBrowse={() => onTabChange('products')}
           />
         )}
       </div>

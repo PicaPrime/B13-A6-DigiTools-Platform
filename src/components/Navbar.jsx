@@ -4,13 +4,13 @@ import { GiHamburgerMenu } from 'react-icons/gi';
 import { useState } from 'react';
 import { CgShoppingCart } from 'react-icons/cg';
 
-const Navbar = ({ cartCount = 0 }) => {
+const Navbar = ({ cartCount = 0, onCartClick }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#F2F2F2] bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex h-[76px] w-full max-w-[1248px] items-center justify-between gap-6 px-6 md:h-[92px]">
-        <a href="pixsoIndex.html" aria-label="DigiTools Home" className="shrink-0">
+        <a href="/" aria-label="DigiTools Home" className="shrink-0">
           <img
             src={logoGradient}
             alt="DigiTools"
@@ -50,7 +50,8 @@ const Navbar = ({ cartCount = 0 }) => {
 
         <div className="hidden items-center gap-4 lg:flex">
           <a
-            href="pixsoCart.html"
+            href="#products"
+            onClick={onCartClick}
             aria-label="View Cart"
             className="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-[#101727] transition hover:bg-gray-100"
           >
@@ -124,7 +125,8 @@ const Navbar = ({ cartCount = 0 }) => {
         </ul>
         <div className="flex items-center gap-3">
           <a
-            href="pixsoCart.html"
+            href="#products"
+            onClick={onCartClick}
             className="inline-flex rounded-full bg-gradient-to-r from-[#4F39F6] to-[#9514FA] p-[1.5px]"
           >
             <span className="inline-flex h-[41px] min-w-[108px] items-center justify-center rounded-full bg-white px-4 text-sm font-bold">

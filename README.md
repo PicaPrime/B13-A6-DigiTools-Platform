@@ -2,6 +2,8 @@
 
 A digital tools store built with React. Visitors can browse premium AI tools, design assets and productivity software, add them to a cart and check out.
 
+**Live site:** https://papaya-granita-6d75e2.netlify.app
+
 ## Technologies
 
 - React 19
