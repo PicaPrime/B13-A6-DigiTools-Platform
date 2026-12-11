@@ -62,7 +62,12 @@ const Products = ({ cart, activeTab, onTabChange, onBuy, onRemove, onCheckout })
         {activeTab === 'products' ? (
           <div className="mt-10 grid grid-cols-1 gap-[30px] md:grid-cols-2 lg:grid-cols-3">
             {products.map((product) => (
-              <ProductCard key={product.id} product={product} onBuy={onBuy} />
+              <ProductCard
+                key={product.id}
+                product={product}
+                isInCart={cart.some((item) => item.id === product.id)}
+                onBuy={onBuy}
+              />
             ))}
           </div>
         ) : (

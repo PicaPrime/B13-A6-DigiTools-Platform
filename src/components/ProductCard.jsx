@@ -1,6 +1,5 @@
 import getIcon from '../utils/getIcon';
 import Button from './Button';
-import { useState } from 'react';
 
 const TAG_STYLES = {
   'best-seller': 'bg-[#FEF3C6] text-[#BB4D00]',
@@ -14,10 +13,7 @@ const PERIOD_LABELS = {
   'one-time': '/one-time',
 };
 
-const ProductCard = ({ product, onBuy }) => {
-
-  const [buyNowClicked, setBuyNowClicked] = useState(false);
-
+const ProductCard = ({ product, isInCart, onBuy }) => {
   const { name, description, price, period, tag, tagType, features, icon } = product;
 
   return (
@@ -48,11 +44,12 @@ const ProductCard = ({ product, onBuy }) => {
         ))}
       </ul>
 
-      <Button className="mt-auto w-full cursor-pointer" backgroundColor={buyNowClicked ? 'bg-black' : ''} onClick={() => {
-        onBuy?.(product)
-        setBuyNowClicked(true);
-        }}>
-        {buyNowClicked ? 'Added to Cart' : 'Buy Now'}
+      <Button
+        className="mt-auto w-full cursor-pointer"
+        backgroundColor={isInCart ? 'bg-black' : ''}
+        onClick={() => onBuy?.(product)}
+      >
+        {isInCart ? 'Added to Cart' : 'Buy Now'}
       </Button>
     </article>
   );
