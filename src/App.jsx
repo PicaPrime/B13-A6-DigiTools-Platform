@@ -9,6 +9,7 @@ import Products from './components/Products';
 import Steps from './components/Steps';
 import Pricing from './components/Pricing';
 import CallToAction from './components/CallToAction';
+import Footer from './components/Footer';
 import ErrorBoundary from './components/ErrorBoundary';
 
 const App = () => {
@@ -67,6 +68,7 @@ const App = () => {
         <Pricing />
         <CallToAction />
       </main>
+      <Footer />
       <ToastContainer position="top-right" autoClose={2000} />
     </div>
   );
