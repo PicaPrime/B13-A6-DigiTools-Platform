@@ -1,10 +1,12 @@
 import './App.css';
 import { Suspense, useState } from 'react';
+import { ToastContainer, toast } from 'react-toastify';
 
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Stats from './components/Stats';
 import Products from './components/Products';
+import Steps from './components/Steps';
 import ErrorBoundary from './components/ErrorBoundary';
 
 const App = () => {
@@ -12,12 +14,24 @@ const App = () => {
   const [cart, setCart] = useState([]);
 
   const addToCart = (product) => {
-    setCart((items) =>
-      items.some((item) => item.id === product.id) ? items : [...items, product],
-    );
+    if (cart.some((item) => item.id === product.id)) {
+      toast.info(`${product.name} is already in your cart`);
+      return;
+    }
+    setCart((items) => [...items, product]);
+    toast.success(`${product.name} added to cart`);
   };
-  const removeFromCart = (id) => setCart((items) => items.filter((item) => item.id !== id));
-  const checkout = () => setCart([]);
+
+  const removeFromCart = (id) => {
+    const removed = cart.find((item) => item.id === id);
+    setCart((items) => items.filter((item) => item.id !== id));
+    toast.error(`${removed?.name ?? 'Item'} removed from cart`);
+  };
+
+  const checkout = () => {
+    setCart([]);
+    toast.success('Checkout complete!');
+  };
 
   return (
     <div className="bg-white text-[#101727]">
@@ -47,7 +61,9 @@ const App = () => {
             />
           </Suspense>
         </ErrorBoundary>
+        <Steps />
       </main>
+      <ToastContainer position="top-right" autoClose={2000} />
     </div>
   );
 };
