@@ -48,7 +48,7 @@ const ProductCard = ({ product, onBuy }) => {
         ))}
       </ul>
 
-      <Button className={`t-auto w-full cursor-pointer}`} backgroundColor={buyNowClicked ? 'bg-black' : ''} onClick={() => {
+      <Button className="mt-auto w-full cursor-pointer" backgroundColor={buyNowClicked ? 'bg-black' : ''} onClick={() => {
         onBuy?.(product)
         setBuyNowClicked(true);
         }}>
