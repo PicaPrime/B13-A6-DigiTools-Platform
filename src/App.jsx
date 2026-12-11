@@ -8,6 +8,7 @@ import Stats from './components/Stats';
 import Products from './components/Products';
 import Steps from './components/Steps';
 import Pricing from './components/Pricing';
+import CallToAction from './components/CallToAction';
 import ErrorBoundary from './components/ErrorBoundary';
 
 const App = () => {
@@ -64,6 +65,7 @@ const App = () => {
         </ErrorBoundary>
         <Steps />
         <Pricing />
+        <CallToAction />
       </main>
       <ToastContainer position="top-right" autoClose={2000} />
     </div>
